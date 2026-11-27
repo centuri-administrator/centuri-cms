@@ -1,0 +1,136 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f3f6fb;
+  color: #26384b;
+}
+
+.teacher-dashboard-header {
+  background: #123c69;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-dashboard-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.teacher-dashboard-header strong {
+  font-size: 22px;
+}
+
+.teacher-dashboard-header span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.teacher-dashboard-header button {
+  background: white;
+  color: #123c69;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.teacher-dashboard-main {
+  width: min(100% - 36px, 1050px);
+  margin: 35px auto;
+}
+
+.teacher-welcome {
+  background: linear-gradient(120deg, #174b7d, #2878a8);
+  color: white;
+  border-radius: 20px;
+  padding: 35px;
+  margin-bottom: 25px;
+}
+
+.teacher-welcome span {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.teacher-welcome h1 {
+  font-size: 30px;
+  margin: 9px 0;
+}
+
+.teacher-welcome p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.teacher-profile,
+.teacher-feature {
+  background: white;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px rgba(30, 50, 80, 0.05);
+}
+
+.teacher-profile h2,
+.teacher-feature h2 {
+  color: #173f68;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.teacher-profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.teacher-profile-row:last-child {
+  border-bottom: none;
+}
+
+.teacher-profile-row span {
+  color: #788697;
+}
+
+.teacher-profile-row strong {
+  text-align: right;
+}
+
+.teacher-feature-note {
+  background: #eef5fc;
+  padding: 15px;
+  border-radius: 10px;
+  color: #45627e;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .teacher-welcome {
+    padding: 25px;
+  }
+
+  .teacher-welcome h1 {
+    font-size: 24px;
+  }
+
+  .teacher-profile-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .teacher-profile-row strong {
+    text-align: left;
+  }
+}

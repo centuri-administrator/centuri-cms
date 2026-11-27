@@ -1,0 +1,1359 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --navy: #183B65;
+  --blue: #4B83C3;
+  --cream: #F2EBDD;
+  --background: #F6F8FC;
+  --text: #263445;
+  --yellow: #FFD66B;
+  --coral: #F58D7C;
+  --green: #B9DCB9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* HEADER CENTURI BARU */
+.student-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: #183b65;
+  border-bottom: 4px solid #ffd66b;
+  box-shadow: 0 5px 20px rgba(24, 59, 101, 0.12);
+  z-index: 10;
+}
+
+.student-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.student-brand strong {
+  display: block;
+  color: #ffffff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.student-brand small {
+  display: block;
+  margin-top: 2px;
+  color: #dce9f8;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #ffd66b;
+  color: #183b65;
+  font-family: 'Nunito', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: rotate(-5deg);
+}
+
+.student-brand strong,
+.student-brand small {
+  display: block;
+}
+
+.student-brand strong {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.student-brand small {
+  margin-top: 3px;
+  color: #718096;
+  font-size: 11px;
+}
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.back-home:hover {
+  background: #ffd66b;
+  border-color: #ffd66b;
+  color: #183b65;
+  transform: translateY(-2px);
+}
+
+/* HERO RUANG BELAJAR CENTURI */
+.student-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 85px 8% 95px;
+  background: linear-gradient(
+    120deg,
+    #183b65 0%,
+    #245783 55%,
+    #4b83c3 100%
+  );
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.student-hero::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -90px;
+  top: -170px;
+  border: 45px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.student-hero::after {
+  content: "✦";
+  position: absolute;
+  right: 13%;
+  bottom: 22px;
+  color: #ffd66b;
+  font-size: 85px;
+  opacity: 0.8;
+  transform: rotate(15deg);
+  z-index: -1;
+}
+.student-hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 8%;
+  top: -100px;
+  border: 35px solid rgba(255,255,255,.08);
+  border-radius: 50%;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 214, 107, 0.55);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffd66b;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.student-hero h1 {
+  max-width: 750px;
+  margin: 22px 0 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.student-hero p {
+  max-width: 620px;
+  margin: 0;
+  color: #e4edf8;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
+}
+
+.hero-decoration {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 30px;
+  font-size: 27px;
+  letter-spacing: 0;
+}
+
+.hero-decoration span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  transition: 0.25s ease;
+}
+
+.hero-decoration span:hover {
+  background: #ffd66b;
+  transform: translateY(-5px) rotate(-5deg);
+}
+
+.student-content {
+  max-width: 1180px;
+  margin: auto;
+  padding: 45px 25px 75px;
+}
+
+.student-welcome {
+  padding: 25px 30px;
+  margin-bottom: 25px;
+  background: var(--cream);
+  border-radius: 20px;
+}
+
+.student-welcome h2 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-family: 'Nunito', sans-serif;
+}
+
+.student-welcome p {
+  margin: 0;
+  color: #657387;
+}
+
+.student-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 45px;
+}
+/* KATEGORI INFORMASI SISWA */
+.student-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+
+.category-chip {
+  padding: 10px 17px;
+  border: 1px solid #dce5f0;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #183b65;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+/* STATISTIK PUSAT INFORMASI */
+.student-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 25px 0 35px;
+}
+
+.stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.25s ease;
+}
+
+.stat-card:nth-child(1) {
+  background: #eaf2fc;
+}
+
+.stat-card:nth-child(2) {
+  background: #fff3d9;
+}
+
+.stat-card:nth-child(3) {
+  background: #e8f5e9;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(24, 59, 101, 0.09);
+}
+
+.stat-card > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 27px;
+}
+
+.stat-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-card strong {
+  color: #183b65;
+  font-family: 'Nunito', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat-card small {
+  color: #52657a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .student-statistics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 19px;
+  }
+}
+.category-chip:hover {
+  background: #eaf2fc;
+  border-color: #4b83c3;
+}
+
+.category-chip.active {
+  background: #183b65;
+  border-color: #183b65;
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(24, 59, 101, 0.15);
+}
+.student-filters input,
+.student-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #e0e6ef;
+  border-radius: 12px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.student-filters input:focus,
+.student-filters select:focus {
+  border-color: var(--blue);
+}
+
+.student-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.student-section-heading span {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.student-section-heading h2 {
+  margin: 7px 0 0;
+  color: var(--navy);
+  font-family: 'Nunito', sans-serif;
+  font-size: 28px;
+}
+
+.student-section-heading strong {
+  color: #718096;
+  font-size: 13px;
+}
+
+.public-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.public-info-card {
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  border: 1px solid #e9edf3;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(24,59,101,.04);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.public-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(24,59,101,.09);
+}
+
+.public-info-category {
+  align-self: flex-start;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eaf2fc;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+}
+/* LABEL KATEGORI KARTU INFORMASI */
+.public-card-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.public-card-labels .public-info-category {
+  margin-bottom: 0;
+}
+
+.info-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.task-label {
+  background: #fff0d5;
+  color: #a56800;
+}
+
+.material-label {
+  background: #e5f3e8;
+  color: #287443;
+}
+
+.general-label {
+  background: #fce8e5;
+  color: #b64d43;
+}
+/* LABEL INFORMASI TERBARU */
+.new-label {
+  background: #183b65;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(24, 59, 101, 0.15);
+  animation: newPulse 2s ease-in-out infinite;
+}
+/* LABEL INFORMASI PENTING */
+.pinned-label {
+  background: #ffe5e2;
+  color: #b83227;
+  border: 1px solid #f5b8b2;
+  box-shadow: 0 3px 8px rgba(184, 50, 39, 0.10);
+}
+@keyframes newPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+.public-info-card h3 {
+  margin: 17px 0 12px;
+  color: var(--navy);
+  font-family: 'Nunito', sans-serif;
+  font-size: 19px;
+}
+
+.public-info-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #718096;
+  font-size: 11px;
+}
+
+.public-info-card p {
+  flex: 1;
+  margin: 16px 0 22px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.public-info-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f4;
+}
+
+.public-info-bottom small {
+  color: #8793a3;
+  font-size: 11px;
+}
+
+.public-download {
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.public-download:hover {
+  background: var(--blue);
+}
+/* TOMBOL BACA SELENGKAPNYA */
+.public-detail-button {
+  padding: 9px 13px;
+  border: 1px solid #d5e3f5;
+  border-radius: 9px;
+  background: #eaf2fc;
+  color: #183b65;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.public-detail-button:hover {
+  background: #183b65;
+  color: #ffffff;
+}
+.student-empty {
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  background: white;
+  text-align: center;
+}
+
+.student-empty span {
+  font-size: 40px;
+}
+
+.student-empty h3 {
+  color: var(--navy);
+}
+
+.student-empty p {
+  color: #718096;
+}
+
+.student-footer {
+  padding: 30px 20px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.student-footer p {
+  margin-bottom: 0;
+  color: #dce8f6;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .public-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .student-filters input {
+    grid-column: 1 / -1;
+  }
+}
+
+/* RESPONSIVE MOBILE CENTURI */
+@media (max-width: 550px) {
+  .student-header {
+    padding: 14px 5%;
+    gap: 10px;
+  }
+
+  .student-brand {
+    gap: 9px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
+  }
+
+  .student-brand strong {
+    font-size: 17px;
+  }
+
+  .student-brand small {
+    font-size: 9px;
+  }
+
+  .back-home {
+    padding: 9px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .student-hero {
+    padding: 58px 7% 70px;
+  }
+
+  .student-hero h1 {
+    font-size: clamp(34px, 9vw, 43px);
+    letter-spacing: -1px;
+  }
+
+  .student-hero p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-decoration {
+    gap: 9px;
+    margin-top: 25px;
+  }
+
+  .hero-decoration span {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    font-size: 23px;
+  }
+
+  .student-content {
+    padding: 30px 17px 55px;
+  }
+
+  .public-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .student-filters input {
+    grid-column: auto;
+  }
+
+  .student-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-welcome {
+    padding: 22px;
+  }
+
+  .student-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .student-detail-box {
+    padding: 25px 20px;
+  }
+
+  .student-detail-box h2 {
+    font-size: 22px;
+  }
+
+  .student-detail-meta {
+    flex-direction: column;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 43px;
+    height: 43px;
+  }
+}
+/* DETAIL INFORMASI SISWA */
+.student-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(16, 35, 58, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.student-detail-box {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 35px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.student-detail-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f4f8;
+  color: #183b65;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.student-detail-box h2 {
+  margin: 22px 35px 18px 0;
+  color: #183b65;
+  font-family: 'Nunito', sans-serif;
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.student-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 13px;
+  background: #f6f8fc;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.student-detail-description {
+  margin: 25px 0;
+  color: #39495c;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.student-detail-box .public-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 550px) {
+  .student-detail-box {
+    padding: 25px 20px;
+  }
+
+  .student-detail-box h2 {
+    font-size: 22px;
+  }
+
+  .student-detail-meta {
+    flex-direction: column;
+  }
+}
+/* TOMBOL KEMBALI KE ATAS */
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 16px;
+  background: #183b65;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 59, 101, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: 0.25s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #4b83c3;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 550px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 43px;
+    height: 43px;
+  }
+}
+/* KARTU INFORMASI PENTING */
+.public-info-card.pinned-card {
+  position: relative;
+  border: 2px solid #f2c75c;
+  background: linear-gradient(
+    145deg,
+    #fffaf0 0%,
+    #ffffff 75%
+  );
+  box-shadow: 0 8px 22px rgba(148, 102, 0, 0.10);
+}
+
+.public-info-card.pinned-card:hover {
+  border-color: #e6ad27;
+  box-shadow: 0 14px 28px rgba(148, 102, 0, 0.16);
+  transform: translateY(-5px);
+}
+/* TOMBOL IKON BAGIKAN */
+.public-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+  background: #eaf2fc;
+  color: #183b65;
+  font-size: 21px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.public-share-button:hover {
+  background: #183b65;
+  color: #ffffff;
+  border-color: #183b65;
+  transform: translateY(-3px);
+}
+/* SUSUNAN TOMBOL KARTU INFORMASI */
+.public-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin-top: 18px;
+}
+
+.public-card-actions .public-detail-button {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.public-card-actions .public-share-button,
+.public-card-actions .public-download {
+  flex: 0 0 auto;
+}
+
+/* =================================
+   CENTURI - TAB INFORMASI SISWA
+================================= */
+
+.student-public-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  margin-bottom: 28px;
+  background: #f1f5f9;
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+
+.student-public-tab {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.student-public-tab:hover {
+  background: #e2e8f0;
+  color: #2563eb;
+}
+
+.student-public-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, .18);
+}
+
+/* =================================
+   PANEL E-QUESTION
+================================= */
+
+#student-equestion-panel {
+  min-height: 400px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+}
+
+.equestion-student-welcome {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.equestion-student-welcome > span {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.equestion-student-welcome h2 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.equestion-student-welcome > p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .student-public-tabs {
+    gap: 6px;
+  }
+
+  .student-public-tab {
+    min-width: 100%;
+    padding: 12px;
+  }
+
+  #student-equestion-panel {
+    padding: 18px 14px;
+  }
+
+  .equestion-student-welcome h2 {
+    font-size: 21px;
+  }
+}
+
+/* =================================
+   FORM LOGIN E-QUESTION SISWA
+================================= */
+
+.equestion-student-welcome {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.equestion-student-welcome > span {
+  display: inline-block;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  border-radius: 30px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.equestion-student-welcome h2 {
+  margin-bottom: 10px;
+  color: #1e293b;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.equestion-student-welcome > p {
+  margin-bottom: 28px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#student-equestion-login {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  padding: 26px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+#student-equestion-login > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#student-equestion-login label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#student-equestion-login input,
+#student-equestion-login select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+#student-equestion-login input:focus,
+#student-equestion-login select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+}
+
+#student-equestion-login button {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#student-equestion-login button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  #student-equestion-login {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  #student-equestion-login button {
+    grid-column: auto;
+  }
+
+  .equestion-student-welcome h2 {
+    font-size: 22px;
+  }
+}
+
+/* =================================
+   KARTU DAFTAR UJIAN E-QUESTION
+================================= */
+
+#student-equestion-exam-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.equestion-student-exam {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+  transition: .2s ease;
+}
+
+.equestion-student-exam:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, .08);
+  transform: translateY(-2px);
+}
+
+.equestion-student-exam h3 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.equestion-student-exam p {
+  margin: 6px 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.equestion-student-exam button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.equestion-student-exam button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 650px) {
+  #student-equestion-exam-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   HALAMAN PENGERJAAN E-QUESTION
+================================= */
+
+#student-equestion-content .equestion-question {
+  margin: 20px 0;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+#student-equestion-content .equestion-question h3 {
+  margin: 0 0 18px;
+  color: #1e293b;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+#student-equestion-content .equestion-question label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 13px 15px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#student-equestion-content .equestion-question label:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+#student-equestion-content .equestion-question input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+#student-exam-timer {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+  width: fit-content;
+  margin: 18px 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, .08);
+}
+
+#student-exam-form > button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 18px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#student-exam-form > button:hover {
+  background: #15803d;
+}
+
+#student-exam-form > button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  #student-equestion-content .equestion-question {
+    padding: 16px;
+  }
+
+  #student-equestion-content .equestion-question h3 {
+    font-size: 14px;
+  }
+
+  #student-equestion-content .equestion-question label {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+/* =================================
+   HASIL UJIAN E-QUESTION
+================================= */
+
+#student-equestion-content .equestion-student-welcome {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+#student-equestion-content .equestion-student-welcome h2 {
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+#student-equestion-content .equestion-student-welcome h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  margin: 25px 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 36px;
+  font-weight: 900;
+}
+
+#student-equestion-content .equestion-student-welcome p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#student-equestion-content #back-to-equestion,
+#student-equestion-content #retry-submit-exam {
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#student-equestion-content #back-to-equestion:hover,
+#student-equestion-content #retry-submit-exam:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  #student-equestion-content .equestion-student-welcome h3 {
+    min-height: 90px;
+    font-size: 30px;
+  }
+}

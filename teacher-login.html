@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Guru | CENTURI</title>
+  <link rel="stylesheet" href="/src/teacher-login.css">
+</head>
+<body>
+  <main class="teacher-login-page">
+    <section class="teacher-login-card">
+      <div class="teacher-login-logo">C✳</div>
+
+      <h1>Login Guru</h1>
+      <p class="teacher-login-subtitle">
+        CENTURI CMS · SD Negeri Turi 1 Panekan
+      </p>
+
+      <form id="teacher-login-form">
+        <label for="teacher-code">ID Guru</label>
+        <input
+          id="teacher-code"
+          name="teacher_code"
+          type="text"
+          placeholder="Masukkan ID Guru"
+          required
+        >
+
+        <label for="teacher-password">Kata Sandi</label>
+        <input
+          id="teacher-password"
+          name="password"
+          type="password"
+          placeholder="Masukkan kata sandi"
+          required
+        >
+
+        <button type="submit">Masuk ke Dashboard</button>
+
+        <p id="teacher-login-message"></p>
+      </form>
+
+      <a href="/admin.html" class="admin-login-link">
+        Login Administrator
+      </a>
+    </section>
+  </main>
+
+  <script type="module" src="/src/teacher-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+
+/* =================================
+   CENTURI - HALAMAN PROFIL SEKOLAH
+================================= */
+
+#profile-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  color: #263445;
+  font-family: "DM Sans", "Nunito", sans-serif;
+}
+
+/* IDENTITAS SEKOLAH */
+
+#school-identity {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 90px 30px 80px;
+}
+
+#school-identity .section-heading {
+  max-width: 700px;
+  margin-bottom: 35px;
+}
+
+#school-identity .section-label {
+  color: #4B83C3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#school-identity h1 {
+  margin: 12px 0;
+  color: #183B65;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+}
+
+#school-identity h1 span {
+  color: #4B83C3;
+}
+
+#school-identity .section-heading p {
+  color: #718096;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.school-identity-card {
+  display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(24, 59, 101, 0.06);
+}
+
+.identity-item {
+  padding: 22px;
+  background: #F6F8FC;
+  border-radius: 14px;
+}
+
+.identity-item span {
+  display: block;
+  margin-bottom: 10px;
+  color: #718096;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.identity-item strong {
+  display: block;
+  color: #183B65;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  #school-identity {
+    padding: 60px 20px;
+  }
+
+  .school-identity-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .identity-item {
+    padding: 18px;
+  }
+}
+
+/* =================================
+   SAMBUTAN KEPALA SEKOLAH
+================================= */
+
+#principal-welcome {
+  padding: 75px 30px;
+  background: #ffffff;
+}
+
+.principal-welcome-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+
+.principal-photo {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #edf2f8;
+  border: 6px solid #ffffff;
+  box-shadow: 0 18px 45px rgba(24, 59, 101, 0.15);
+}
+
+.principal-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.principal-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.principal-photo:hover img {
+  transform: scale(1.04);
+}
+
+
+.principal-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.principal-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #183B65;
+  font-size: 65px;
+  font-weight: 800;
+}
+
+.principal-message .section-label {
+  color: #4B83C3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.principal-message h2 {
+  margin: 15px 0 25px;
+  color: #183B65;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.25;
+}
+
+.principal-message h2 span {
+  color: #4B83C3;
+}
+
+.principal-message h3 {
+  margin: 0;
+  color: #183B65;
+  font-size: 20px;
+}
+
+.principal-position {
+  margin: 6px 0 22px;
+  color: #718096;
+  font-size: 14px;
+}
+
+.welcome-text {
+  color: #526174;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+/* RESPONSIVE SAMBUTAN */
+
+@media (max-width: 750px) {
+  .principal-welcome-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .principal-photo {
+    max-width: 280px;
+    height: 340px;
+    margin: 0 auto;
+  }
+
+  #principal-welcome {
+    padding: 55px 20px;
+  }
+}
+
+/* =================================
+   SEJARAH SEKOLAH
+================================= */
+
+#school-history {
+  padding: 85px 30px;
+  background: #F6F8FC;
+}
+
+.history-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.history-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.history-heading .section-label {
+  color: #4B83C3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.history-heading h2 {
+  margin: 14px 0;
+  color: #183B65;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.history-heading h2 span {
+  color: #4B83C3;
+}
+
+.history-heading p {
+  color: #718096;
+  font-size: 15px;
+}
+
+.history-content {
+  padding: 38px 42px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 22px;
+  color: #526174;
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-line;
+  box-shadow: 0 12px 35px rgba(24, 59, 101, 0.05);
+}
+
+/* RESPONSIVE SEJARAH */
+
+@media (max-width: 650px) {
+  #school-history {
+    padding: 60px 20px;
+  }
+
+  .history-content {
+    padding: 25px 22px;
+    font-size: 14px;
+  }
+}
+
+/* =================================
+   VISI SEKOLAH
+================================= */
+
+#school-vision {
+  padding: 85px 30px;
+  background: #183B65;
+  color: #ffffff;
+  text-align: center;
+}
+
+.vision-container {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.vision-decoration {
+  margin-bottom: 18px;
+  color: #8DB9E8;
+  font-size: 38px;
+}
+
+.vision-container .section-label {
+  color: #A9C9ED;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vision-container h2 {
+  margin: 15px 0 30px;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.vision-container h2 span {
+  color: #A9C9ED;
+}
+
+.vision-content {
+  padding: 35px 40px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+/* RESPONSIVE VISI */
+
+@media (max-width: 650px) {
+  #school-vision {
+    padding: 60px 20px;
+  }
+
+  .vision-content {
+    padding: 25px 22px;
+    font-size: 16px;
+  }
+}
+
+/* =================================
+   MISI SEKOLAH
+================================= */
+
+#school-mission {
+  padding: 85px 30px;
+  background: #ffffff;
+}
+
+.mission-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.mission-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.mission-heading .section-label {
+  color: #4B83C3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.mission-heading h2 {
+  margin: 14px 0;
+  color: #183B65;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.mission-heading h2 span {
+  color: #4B83C3;
+}
+
+.mission-heading p {
+  color: #718096;
+  font-size: 15px;
+}
+
+.mission-content {
+  padding: 35px 40px;
+  background: #F6F8FC;
+  border: 1px solid #e8edf5;
+  border-radius: 22px;
+  color: #526174;
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-line;
+  box-shadow: 0 12px 35px rgba(24, 59, 101, 0.05);
+}
+
+/* RESPONSIVE MISI */
+
+@media (max-width: 650px) {
+  #school-mission {
+    padding: 60px 20px;
+  }
+
+  .mission-content {
+    padding: 25px 22px;
+    font-size: 14px;
+  }
+}
+
+/* =================================
+   HEADER DAN NAVIGASI PROFIL
+================================= */
+
+#profile-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e8edf5;
+  backdrop-filter: blur(14px);
+}
+
+.profile-navbar {
+  max-width: 1200px;
+  min-height: 82px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.profile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.profile-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #183B65;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.profile-brand-name {
+  color: #183B65;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.profile-brand-name span {
+  color: #4B83C3;
+  font-weight: 500;
+}
+
+.profile-navigation {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-navigation a {
+  color: #526174;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.profile-navigation a:hover {
+  color: #4B83C3;
+}
+
+.profile-home-button {
+  padding: 12px 17px;
+  border-radius: 10px;
+  background: #183B65;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.profile-home-button:hover {
+  background: #4B83C3;
+}
+
+/* RESPONSIVE HEADER */
+
+@media (max-width: 900px) {
+  .profile-navbar {
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    gap: 15px;
+  }
+
+  .profile-navigation {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0 5px;
+    gap: 22px;
+  }
+
+  .profile-navigation a {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .profile-brand-name {
+    font-size: 16px;
+  }
+
+  .profile-home-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   FOOTER HALAMAN PROFIL
+================================= */
+
+#profile-footer {
+  padding: 55px 30px 25px;
+  background: #102B4B;
+  color: #ffffff;
+}
+
+.profile-footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-brand-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #183B65;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.footer-brand h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.footer-brand h3 span {
+  color: #8DB9E8;
+  font-weight: 500;
+}
+
+.footer-brand p {
+  margin: 5px 0 0;
+  color: #B9C9DA;
+  font-size: 13px;
+}
+
+.footer-description {
+  margin: 25px 0;
+  color: #D1DCE8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.footer-links a {
+  color: #D1DCE8;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #8DB9E8;
+}
+
+.footer-copyright {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #A9B9CA;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE FOOTER */
+
+@media (max-width: 650px) {
+  #profile-footer {
+    padding: 45px 20px 22px;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+}
+
+/* =================================
+   HERO SECTION PROFIL SEKOLAH
+================================= */
+
+#profile-hero {
+  position: relative;
+
+  isolation: isolate;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(141, 185, 232, 0.13) 0, transparent 28%),
+    radial-gradient(circle at 90% 85%, rgba(141, 185, 232, 0.12) 0, transparent 30%);
+
+  overflow: hidden;
+  padding: 85px 30px;
+  background: linear-gradient(120deg, #102B4B, #183B65);
+}
+
+.profile-hero-container {
+  max-width: 1150px;
+  min-height: 370px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.profile-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  color: #A9C9ED;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-hero-content h1 {
+  max-width: 700px;
+  margin: 25px 0 20px;
+  color: #ffffff;
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.2;
+}
+
+.profile-hero-content h1 span {
+  display: block;
+  color: #8DB9E8;
+}
+
+.profile-hero-content p {
+  max-width: 620px;
+  margin-bottom: 30px;
+  color: #D1DCE8;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 15px 22px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #183B65;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.hero-button:hover {
+  background: #8DB9E8;
+  transform: translateY(-3px);
+}
+
+.profile-hero-visual {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border: 5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+
+.profile-hero-visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.profile-hero-visual:hover img {
+  transform: scale(1.05);
+}
+
+
+.hero-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* RESPONSIVE HERO */
+
+@media (max-width: 750px) {
+  #profile-hero {
+    padding: 60px 20px;
+  }
+
+  .profile-hero-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .profile-hero-visual {
+    max-width: 420px;
+    height: 260px;
+  }
+}
+
+/* ORNAMEN DEKORATIF HERO */
+
+#profile-hero::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -150px;
+  right: 35%;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#profile-hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  bottom: -110px;
+  left: 5%;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ANIMASI HERO PROFIL */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-hero-content {
+  animation: heroFadeUp 0.8s ease both;
+}
+
+.profile-hero-visual {
+  animation: heroFadeUp 1s ease both;
+  animation-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-hero-content,
+  .profile-hero-visual {
+    animation: none;
+  }
+}
+
+/* PENYEMPURNAAN KARTU IDENTITAS */
+
+.school-identity-card {
+  gap: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.identity-item {
+  position: relative;
+  overflow: hidden;
+  min-height: 145px;
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(24, 59, 101, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.identity-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: #4B83C3;
+}
+
+.identity-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(24, 59, 101, 0.12);
+}
+
+.identity-item span {
+  color: #4B83C3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.identity-item strong {
+  margin-top: 12px;
+  font-size: 17px;
+}

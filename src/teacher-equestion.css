@@ -1,0 +1,819 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   1. DASAR DAN VARIABEL
+===================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+  --green: #059669;
+  --dark: #172554;
+  --text: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --background: #f5f7fb;
+  --white: #ffffff;
+  --danger: #dc2626;
+  --radius: 11px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+.teacher-equestion-header {
+  min-height: 64px;
+  padding: 0 5%;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.teacher-equestion-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.teacher-equestion-header strong {
+  font-size: 18px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.teacher-equestion-header span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.teacher-equestion-header button {
+  background: #fff1f2;
+  color: var(--danger);
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.teacher-equestion-header button:hover {
+  background: #ffe4e6;
+}
+
+/* =====================================
+   3. AREA KONTEN
+===================================== */
+
+.teacher-equestion-main {
+  width: min(1240px, 94%);
+  margin: 22px auto 40px;
+}
+
+.teacher-equestion-welcome {
+  background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+  color: white;
+  padding: 23px 28px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.teacher-equestion-welcome::after {
+  content: "✳";
+  position: absolute;
+  right: 35px;
+  top: -35px;
+  font-size: 130px;
+  opacity: 0.12;
+}
+
+.teacher-equestion-welcome h1 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin: 0 0 5px;
+  font-weight: 800;
+}
+
+.teacher-equestion-welcome p {
+  margin: 0;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+/* =====================================
+   4. PANEL DAN JUDUL
+===================================== */
+
+.teacher-exam-panel,
+#teacher-equestion .profile-form {
+  background: var(--white);
+  padding: 19px 21px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+  margin-bottom: 15px;
+  min-width: 0;
+}
+
+.teacher-exam-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 13px;
+}
+
+.teacher-exam-heading h2,
+.teacher-exam-panel > h2,
+#teacher-equestion .profile-form h2,
+#teacher-equestion .profile-form h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0 0 4px;
+}
+
+.teacher-exam-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =====================================
+   5. TOMBOL UMUM
+===================================== */
+
+#teacher-equestion button,
+.teacher-exam-panel button {
+  font-family: inherit;
+}
+
+.teacher-exam-heading button,
+#create-teacher-exam,
+#add-teacher-question,
+#teacher-equestion .profile-form button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.teacher-exam-heading button:hover,
+#create-teacher-exam:hover,
+#add-teacher-question:hover,
+#teacher-equestion .profile-form button:hover {
+  background: var(--primary-dark);
+}
+
+.teacher-exam-actions,
+#teacher-equestion .article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.teacher-exam-actions button,
+#teacher-equestion .article-actions button {
+  background: #f8fafc;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.teacher-exam-actions button:hover,
+#teacher-equestion .article-actions button:hover {
+  background: var(--primary-light);
+  border-color: #bfdbfe;
+  color: var(--primary);
+}
+
+/* =====================================
+   6. DAFTAR UJIAN - MODEL BARIS
+===================================== */
+
+.teacher-exam-list,
+#teacher-equestion .article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.teacher-exam-item,
+#teacher-equestion .article-card {
+  background: white;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 15px;
+  min-width: 0;
+  transition: background 0.2s ease;
+}
+
+.teacher-exam-item:last-child,
+#teacher-equestion .article-card:last-child {
+  border-bottom: none;
+}
+
+.teacher-exam-item:hover,
+#teacher-equestion .article-card:hover {
+  background: #f8fbff;
+}
+
+.teacher-exam-item h3,
+#teacher-equestion .article-card h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+
+.teacher-exam-item h4,
+#teacher-equestion .article-card h4 {
+  margin: 0 0 4px;
+  color: var(--dark);
+  font-size: 13px;
+}
+
+.teacher-exam-item p,
+#teacher-equestion .article-card p {
+  display: inline-block;
+  margin: 3px 13px 3px 0;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.teacher-exam-empty {
+  text-align: center;
+  padding: 24px 15px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: var(--muted);
+}
+
+/* Aksi kartu dibuat ringkas */
+.teacher-exam-item .teacher-exam-actions,
+#teacher-equestion .article-card .article-actions {
+  margin-top: 7px;
+}
+
+/* =====================================
+   7. FORM UJIAN DAN FORM SOAL
+===================================== */
+
+#teacher-equestion .profile-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+}
+
+#teacher-equestion .profile-form label {
+  display: block;
+  width: 100%;
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
+#teacher-equestion .profile-form input,
+#teacher-equestion .profile-form select,
+#teacher-equestion .profile-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  outline: none;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+#teacher-equestion .profile-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+#teacher-equestion .profile-form input:focus,
+#teacher-equestion .profile-form select:focus,
+#teacher-equestion .profile-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+#teacher-equestion .profile-form button {
+  align-self: flex-start;
+  margin-top: 3px;
+  min-width: 110px;
+}
+
+/* Form tidak terlalu berjauhan */
+#teacher-exam-form-container,
+#teacher-question-form,
+#teacher-question-manager,
+#teacher-results-container {
+  margin-top: 14px;
+  scroll-margin-top: 80px;
+}
+
+/* =====================================
+   8. FORM PILIHAN JAWABAN
+===================================== */
+
+#teacher-equestion .profile-form input[type="radio"],
+#teacher-equestion .profile-form input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  margin: 0 5px 0 0;
+  padding: 0;
+}
+
+#teacher-equestion .profile-form label:has(input[type="radio"]),
+#teacher-equestion .profile-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* =====================================
+   9. HASIL UJIAN
+   BAGIAN INI DIPERTAHANKAN
+===================================== */
+
+#teacher-results-container {
+  scroll-margin-top: 80px;
+}
+
+#teacher-results-container .teacher-exam-panel,
+#teacher-results-container .profile-form {
+  border-top: 4px solid var(--primary);
+}
+
+#teacher-results-container .teacher-exam-list,
+#teacher-results-container .article-list {
+  grid-template-columns: 1fr;
+}
+
+#teacher-results-container .teacher-exam-item,
+#teacher-results-container .article-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+#teacher-results-container .view-teacher-answer {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+#teacher-results-container .view-teacher-answer:hover {
+  background: #dbeafe;
+}
+
+/* =====================================
+   10. DETAIL JAWABAN SISWA
+===================================== */
+
+#teacher-answer-details {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+#teacher-answer-details h3 {
+  color: var(--dark);
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+#teacher-answer-details .teacher-exam-item,
+#teacher-answer-details .article-card {
+  display: block;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 9px;
+  padding: 12px;
+}
+
+#teacher-answer-details .teacher-exam-item p,
+#teacher-answer-details .article-card p {
+  display: block;
+  margin: 5px 0;
+}
+
+#teacher-answer-details .teacher-exam-item p:nth-of-type(3),
+#teacher-answer-details .article-card p:nth-of-type(3) {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* =====================================
+   11. KELOLA SOAL
+===================================== */
+
+#teacher-question-manager {
+  scroll-margin-top: 80px;
+}
+
+#teacher-question-manager > .teacher-exam-panel,
+#teacher-question-manager > .profile-form {
+  border-top: 4px solid var(--green);
+}
+
+#teacher-question-manager .teacher-exam-list,
+#teacher-question-manager .article-list {
+  grid-template-columns: 1fr;
+}
+
+#teacher-question-manager .teacher-exam-item,
+#teacher-question-manager .article-card {
+  background: #fbfdff;
+}
+
+#teacher-question-manager #add-teacher-question {
+  margin-top: 9px;
+}
+
+/* =====================================
+   12. TEKS DAN PEMISAH
+===================================== */
+
+#teacher-equestion .profile-form small,
+#teacher-equestion .article-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#teacher-equestion .profile-form hr,
+#teacher-equestion .article-card hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  margin: 6px 0;
+}
+
+/* =====================================
+   13. TABEL HASIL UJIAN GURU
+===================================== */
+
+.teacher-results-title {
+  margin-bottom: 16px;
+}
+
+.teacher-results-title h3 {
+  margin-bottom: 6px;
+  color: #243b53;
+}
+
+.teacher-results-title h4 {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.teacher-results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+
+.teacher-results-toolbar button {
+  width: auto !important;
+  padding: 9px 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.teacher-results-toolbar button:hover {
+  background: #1d4ed8;
+}
+
+.teacher-results-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.teacher-results-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  background: white;
+  font-size: 12px;
+}
+
+.teacher-results-table th {
+  padding: 12px 10px;
+  background: #f1f5f9;
+  color: #334155;
+  text-align: left;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.teacher-results-table td {
+  padding: 11px 10px;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.teacher-results-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.teacher-results-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.teacher-results-table .view-teacher-answer {
+  width: auto !important;
+  padding: 7px 11px;
+  border: none;
+  border-radius: 7px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.teacher-results-table .view-teacher-answer:hover {
+  background: #c7d2fe;
+}
+
+.teacher-result-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.teacher-result-status.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.teacher-result-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.teacher-results-empty {
+  padding: 22px;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 9px;
+}
+
+/* =====================================
+   14. RESPONSIVE TABLET DAN HP
+===================================== */
+
+@media (max-width: 760px) {
+  .teacher-equestion-header {
+    padding: 0 4%;
+    min-height: 60px;
+  }
+
+  .teacher-equestion-header strong {
+    font-size: 16px;
+  }
+
+  .teacher-equestion-header button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .teacher-equestion-main {
+    width: 94%;
+    margin: 16px auto 30px;
+  }
+
+  .teacher-equestion-welcome {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .teacher-equestion-welcome::after {
+    right: 5px;
+    font-size: 100px;
+  }
+
+  .teacher-equestion-welcome h1 {
+    font-size: 22px;
+  }
+
+  .teacher-exam-panel,
+  #teacher-equestion .profile-form {
+    padding: 15px;
+  }
+
+  .teacher-exam-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .teacher-exam-heading button {
+    width: 100%;
+  }
+
+  .teacher-exam-item,
+  #teacher-equestion .article-card {
+    padding: 11px 12px;
+  }
+
+  .teacher-exam-actions,
+  #teacher-equestion .article-actions {
+    width: 100%;
+  }
+
+  .teacher-exam-actions button,
+  #teacher-equestion .article-actions button {
+    flex: 1 1 auto;
+  }
+
+  #teacher-equestion .profile-form button {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  #teacher-results-container .teacher-exam-item,
+  #teacher-results-container .article-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =====================================
+   15. RESPONSIVE LAYAR KECIL
+===================================== */
+
+@media (max-width: 420px) {
+  body {
+    font-size: 12px;
+  }
+
+  .teacher-equestion-header {
+    gap: 8px;
+  }
+
+  .teacher-equestion-header strong {
+    font-size: 14px;
+  }
+
+  .teacher-equestion-header span {
+    font-size: 10px;
+  }
+
+  .teacher-equestion-welcome h1 {
+    font-size: 20px;
+  }
+
+  .teacher-exam-panel,
+  #teacher-equestion .profile-form {
+    padding: 13px;
+  }
+
+  .teacher-results-toolbar {
+    flex-direction: column;
+  }
+
+  .teacher-results-toolbar button {
+    width: 100% !important;
+  }
+
+  .teacher-results-title h3 {
+    font-size: 17px;
+  }
+}
+
+/* =====================================
+   16. TAMPILAN CETAK
+===================================== */
+
+@media print {
+  .teacher-equestion-header,
+  .teacher-equestion-welcome,
+  .teacher-exam-heading,
+  .teacher-exam-actions,
+  .teacher-exam-list,
+  .teacher-results-toolbar,
+  #teacher-equestion button {
+    display: none !important;
+  }
+
+  #teacher-results-container {
+    display: block !important;
+  }
+
+  .teacher-results-table-wrap {
+    overflow: visible;
+    border: none;
+  }
+
+  .teacher-results-table {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  .teacher-results-table th,
+  .teacher-results-table td {
+    padding: 7px 5px;
+    color: #000;
+  }
+
+  .teacher-results-table th {
+    background: #e5e7eb !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .teacher-equestion-main {
+    width: 100%;
+    margin: 0;
+  }
+}
