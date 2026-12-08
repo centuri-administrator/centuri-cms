@@ -61,7 +61,8 @@ import {
 } from "../services/ppdbService.js";
 import {
   getPPDBRegistrations,
-  updatePPDBRegistrationStatus
+  updatePPDBRegistrationStatus,
+  deletePPDBRegistration
 } from "../services/registrationService.js";
 import {
   getStudentInformation,
@@ -3342,7 +3343,15 @@ if (menuName === "Pendaftar PPDB") {
           <option value="Diterima" ${item.status === "Diterima" ? "selected" : ""}>Diterima</option>
           <option value="Ditolak" ${item.status === "Ditolak" ? "selected" : ""}>Ditolak</option>
         </select>
-      </label>
+            </label>
+
+      <button
+        type="button"
+        class="registration-delete-button"
+        data-id="${escapeGalleryText(item.id)}"
+      >
+        Hapus Pendaftar
+      </button>
     </article>
   `).join("");
 }
@@ -3429,8 +3438,65 @@ document.querySelector("#export-registrations").addEventListener("click", () => 
     registrationList.innerHTML =
       "<p>Data pendaftar gagal dimuat. Periksa koneksi dan izin Supabase.</p>";
   }
-registrationList.addEventListener("click", (event) => {
+
+registrationList.addEventListener("click", async (event) => {
+  const deleteButton = event.target.closest(".registration-delete-button");
+
+  if (deleteButton) {
+    const registrationId = deleteButton.dataset.id;
+
+    const registration = registrations.find(
+      item => item.id === registrationId
+    );
+
+    if (!registration) return;
+
+    const confirmed = confirm(
+      `Apakah Anda yakin ingin menghapus data pendaftar ${registration.student_name}? Data yang dihapus tidak dapat dikembalikan.`
+    );
+
+    if (!confirmed) return;
+
+    deleteButton.disabled = true;
+
+    try {
+      await deletePPDBRegistration(registrationId);
+
+      registrations = registrations.filter(
+        item => item.id !== registrationId
+      );
+
+      document.querySelector("#registration-total").textContent =
+        registrations.length;
+
+      document.querySelector("#registration-verified").textContent =
+        registrations.filter(item => item.status === "Diverifikasi").length;
+
+      document.querySelector("#registration-pending").textContent =
+        registrations.filter(item => item.status === "Baru").length;
+
+      const card = deleteButton.closest(".registration-item");
+
+if (card) {
+  card.remove();
+}
+
+if (!registrationList.querySelector(".registration-item")) {
+  registrationList.innerHTML = "<p>Belum ada data pendaftar.</p>";
+}
+
+alert("Data pendaftar berhasil dihapus.");
+    } catch (error) {
+      console.error("Gagal menghapus pendaftar:", error);
+      alert("Data gagal dihapus. Periksa koneksi dan izin Supabase.");
+      deleteButton.disabled = false;
+    }
+
+    return;
+  }
+
   const button = event.target.closest(".registration-detail-button");
+
   if (!button) return;
 
   const item = registrations.find(

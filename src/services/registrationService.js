@@ -47,3 +47,12 @@ export async function updatePPDBRegistrationStatus(id, status) {
 
   if (error) throw error;
 }
+
+export async function deletePPDBRegistration(id) {
+  const { error } = await supabase
+    .from("ppdb_registrations")
+    .delete()
+    .eq("id", id);
+
+  if (error) throw error;
+}
