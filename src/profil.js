@@ -1,5 +1,6 @@
 
 import "./style.css";
+import { getSchoolProfile } from "./services/schoolService.js";
 
 /* HEADER HALAMAN PROFIL SEKOLAH */
 
@@ -33,11 +34,38 @@ if (profileHeader) {
   `;
 }
 
-// MENGAMBIL DATA PROFIL SEKOLAH
-const profileData = JSON.parse(
+// MENGAMBIL DATA PROFIL SEKOLAH DARI SUPABASE
+
+const localProfile = JSON.parse(
   localStorage.getItem("centuri_profile") || "{}"
 );
 
+const supabaseProfile = await getSchoolProfile();
+
+const profileData = supabaseProfile
+  ? {
+      schoolName: supabaseProfile.school_name ?? localProfile.schoolName ?? "",
+      npsn: supabaseProfile.npsn ?? localProfile.npsn ?? "",
+      address: supabaseProfile.school_address ?? localProfile.address ?? "",
+      profileTitle: supabaseProfile.profile_title ?? localProfile.profileTitle ?? "",
+      profileDescription: supabaseProfile.profile_description ?? localProfile.profileDescription ?? "",
+      history: supabaseProfile.school_history ?? localProfile.history ?? "",
+      vision: supabaseProfile.school_vision ?? localProfile.vision ?? "",
+      mission: supabaseProfile.school_mission ?? localProfile.mission ?? "",
+      principalName: supabaseProfile.principal_name ?? localProfile.principalName ?? "",
+      principalPosition: supabaseProfile.principal_position ?? localProfile.principalPosition ?? "",
+      welcome: supabaseProfile.principal_welcome ?? localProfile.welcome ?? ""
+    }
+  : localProfile;
+// MENGAMBIL URL FOTO DARI SUPABASE
+
+const profileImage =
+  supabaseProfile?.profile_photo ||
+  localStorage.getItem("centuri_profile_image");
+
+const principalImage =
+  supabaseProfile?.principal_photo ||
+  localStorage.getItem("centuri_principal_image");
 // FUNGSI MENGAMANKAN TEKS
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -80,12 +108,12 @@ if (heroSection) {
       </div>
 
       <div class="profile-hero-visual">
-        ${
-          localStorage.getItem("centuri_profile_image")
-            ? `<img src="${localStorage.getItem("centuri_profile_image")}" alt="Foto SD Negeri Turi 1 Panekan">`
-            : `<div class="hero-image-placeholder">CENTURI</div>`
-        }
-      </div>
+  ${
+    profileImage
+      ? `<img src="${escapeHTML(profileImage)}" alt="Foto SD Negeri Turi 1 Panekan">`
+      : `<div class="hero-image-placeholder">CENTURI</div>`
+  }
+</div>
 
     </div>
   `;
@@ -125,9 +153,6 @@ if (identitySection) {
 
 const welcomeSection = document.querySelector("#principal-welcome");
 
-const principalImage = localStorage.getItem(
-  "centuri_principal_image"
-);
 
 if (welcomeSection) {
   welcomeSection.innerHTML = `
@@ -136,8 +161,8 @@ if (welcomeSection) {
       <div class="principal-photo">
         ${
           principalImage
-            ? `<img src="${principalImage}" alt="Foto Kepala Sekolah">`
-            : `<div class="principal-photo-placeholder">C✳</div>`
+  ? `<img src="${escapeHTML(principalImage)}" alt="Foto Kepala Sekolah">`
+  : `<div class="principal-photo-placeholder">C✳</div>`
         }
       </div>
 
@@ -203,11 +228,35 @@ if (visionSection) {
   `;
 }
 
+
 // MENAMPILKAN MISI SEKOLAH
 
 const missionSection = document.querySelector("#school-mission");
 
 if (missionSection) {
+  console.log("SELURUH DATA PROFIL:", profileData);
+console.log("DATA MISI:", profileData?.mission);
+console.log("DAFTAR KOLOM PROFIL:", Object.keys(profileData));
+console.log("NILAI MISSION:", JSON.stringify(profileData.mission));
+console.log("TIPE MISSION:", typeof profileData.mission);
+  const missionItems = (profileData.mission || "")
+    .split(/\r?\n/)
+    .map(item => item.trim())
+    .filter(item => item.length > 0);
+
+  const missionCards = missionItems.map((item, index) => {
+    const cleanText = item.replace(/^\d+[\.\)]\s*/, "");
+
+    return `
+      <article class="mission-card">
+        <div class="mission-number">
+          ${String(index + 1).padStart(2, "0")}
+        </div>
+        <p>${escapeHTML(cleanText)}</p>
+      </article>
+    `;
+  }).join("");
+
   missionSection.innerHTML = `
     <div class="mission-container">
 
@@ -217,8 +266,11 @@ if (missionSection) {
         <p>Komitmen kami dalam mewujudkan visi CENTURI.</p>
       </div>
 
-      <div class="mission-content">
-        ${escapeHTML(profileData.mission || "Misi sekolah belum tersedia.")}
+      <div class="mission-grid">
+        ${
+          missionCards ||
+          '<p class="mission-empty">Misi sekolah belum tersedia.</p>'
+        }
       </div>
 
     </div>
