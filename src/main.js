@@ -9,6 +9,9 @@ import {
   getPublishedGalleryItems
 } from "./services/galleryService.js";
 import {
+  getPublishedShowcaseWorks
+} from "./services/showcaseService.js";
+import {
   getPublishedAchievements
 } from "./services/achievementService.js";
 import { getWebsiteSettings } from "./services/settingsService.js";
@@ -103,6 +106,7 @@ document.querySelector('#app').innerHTML = `
   <a href="#prestasi">Prestasi</a>
   <a href="#guru">Guru & Tendik</a>
   <a href="#berita">Berita</a>
+  <a href="/showcase.html">Digital Showcase</a>
   <a href="#galeri">Galeri</a>
   <a href="#ppdb">PPDB</a>
   <a href="/informasi-siswa.html">Pusat Informasi Siswa</a>
@@ -166,6 +170,26 @@ document.querySelector('#app').innerHTML = `
   </div>
 </div>
     </section>
+    <section class="showcase-preview-section" id="digital-showcase-preview">
+  <div class="showcase-preview-heading">
+    <span class="section-label">RUANG KREASI CENTURI</span>
+    <h2>Digital Showcase</h2>
+    <p>
+      Setiap Karya Punya Cerita. Ruang untuk menampilkan kreativitas,
+      ekspresi, dan karya terbaik warga SD Negeri Turi 1 Panekan.
+    </p>
+  </div>
+
+  <div id="public-showcase-preview">
+    <p class="showcase-loading">Memuat karya siswa dan guru...</p>
+  </div>
+
+  <div class="showcase-preview-action">
+    <a href="/showcase.html" class="showcase-explore-button">
+      Jelajahi Semua Karya →
+    </a>
+  </div>
+</section>
     <section class="identity-section">
       <div class="identity-heading">
         <span>✦</span> SEMANGAT KAMI, MASA DEPAN MEREKA <span>✦</span>
@@ -601,15 +625,32 @@ renderPublicGallery();
 
 // MENAMPILKAN GAMBAR BERANDA DARI PENGATURAN ADMIN
 
-const savedHeroImage = localStorage.getItem("centuri_hero_image");
 
-if (savedHeroImage) {
-  const heroImage = document.querySelector("#hero-banner-image");
+// MENAMPILKAN GAMBAR BERANDA DARI PENGATURAN ADMIN
 
-  if (heroImage) {
-    heroImage.src = savedHeroImage;
-  }
+const heroImage = document.querySelector("#hero-banner-image");
+
+// Tampilkan gambar tersimpan di browser terlebih dahulu
+const cachedHeroImage = localStorage.getItem("centuri_hero_image");
+
+if (cachedHeroImage && heroImage) {
+  heroImage.src = cachedHeroImage;
 }
+
+// Perbarui gambar berdasarkan data terbaru dari Supabase
+getWebsiteSettings()
+  .then(settings => {
+    if (settings?.hero_image && heroImage) {
+      heroImage.src = settings.hero_image;
+
+      // Simpan URL agar kunjungan berikutnya lebih cepat
+      localStorage.setItem("centuri_hero_image", settings.hero_image);
+    }
+  })
+  .catch(error => {
+    console.error("Gagal memuat gambar beranda:", error);
+  });
+
 // MENAMPILKAN FOTO PROFIL SEKOLAH DARI ADMIN
 
 const savedProfileImage =
@@ -709,6 +750,66 @@ async function renderPublicNews() {
 }
 
 renderPublicNews();
+async function renderPublicShowcasePreview() {
+  const container = document.querySelector("#public-showcase-preview");
+  if (!container) return;
+
+  try {
+    const works = await getPublishedShowcaseWorks();
+    const latestWorks = works.slice(0, 3);
+
+    if (latestWorks.length === 0) {
+      container.innerHTML = `
+        <p class="showcase-empty">
+          Karya-karya terbaik warga CENTURI akan segera hadir di sini.
+        </p>
+      `;
+      return;
+    }
+
+    container.innerHTML = latestWorks.map(work => `
+      <article class="showcase-preview-card">
+        <div class="showcase-preview-image">
+          ${
+            work.file_type?.startsWith("image/") && work.file_url
+              ? `<img src="${work.file_url}" alt="${work.title}">`
+              : `
+  <div class="showcase-pdf-preview">
+    <div class="showcase-pdf-paper">
+      <div class="showcase-pdf-icon">PDF</div>
+      <div class="showcase-pdf-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="showcase-pdf-label">DOKUMEN KARYA</div>
+    </div>
+    <span class="showcase-pdf-caption">Dokumen PDF</span>
+  </div>
+`
+          }
+        </div>
+
+        <div class="showcase-preview-content">
+          <span class="showcase-category">${work.category}</span>
+          <h3>${work.title}</h3>
+          <p>${work.creator}${work.class_name ? ` · ${work.class_name}` : ""}</p>
+          <a href="/showcase.html">Lihat karya →</a>
+        </div>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    console.error("Gagal memuat Digital Showcase:", error);
+    container.innerHTML = `
+      <p class="showcase-empty">
+        Karya belum dapat dimuat. Silakan coba kembali nanti.
+      </p>
+    `;
+  }
+}
+
+renderPublicShowcasePreview();
 // MENAMPILKAN EKSTRAKURIKULER DARI SUPABASE
 
 async function renderPublicExtracurriculars() {

@@ -2706,3 +2706,228 @@ img {
     grid-column: auto;
   }
 }
+/* =================================
+   DIGITAL SHOWCASE - HOMEPAGE
+================================= */
+
+.showcase-preview-section {
+  padding: 80px 7%;
+  background: #f7f9fc;
+}
+
+.showcase-preview-heading {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.showcase-preview-heading .section-label {
+  color: #e29a35;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.showcase-preview-heading h2 {
+  margin: 12px 0;
+  color: #173b65;
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.showcase-preview-heading p {
+  color: #68778a;
+  line-height: 1.8;
+}
+
+#public-showcase-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.showcase-preview-card {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(25, 54, 85, 0.08);
+}
+
+.showcase-preview-image {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf0f7;
+}
+
+.showcase-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showcase-file-icon {
+  font-size: 48px;
+}
+
+.showcase-preview-content {
+  padding: 22px;
+}
+
+.showcase-category {
+  color: #d18a27;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.showcase-preview-content h3 {
+  margin: 10px 0;
+  color: #173b65;
+}
+
+.showcase-preview-content p {
+  color: #718096;
+  font-size: 14px;
+}
+
+.showcase-preview-content a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #1769aa;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.showcase-preview-action {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.showcase-explore-button {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #173b65;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.showcase-empty,
+.showcase-loading {
+  grid-column: 1 / -1;
+  color: #718096;
+  text-align: center;
+  padding: 25px;
+}
+
+@media (max-width: 768px) {
+  #public-showcase-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-preview-section {
+    padding: 55px 6%;
+  }
+}
+/* PDF PREVIEW - HOMEPAGE DIGITAL SHOWCASE */
+.showcase-preview-image .showcase-pdf-preview {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  background: linear-gradient(135deg, #FCE9E5, #FFF4E8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 15px;
+}
+
+.showcase-preview-image .showcase-pdf-paper {
+  width: 88px;
+  height: 112px;
+  padding: 11px;
+  background: white;
+  border-radius: 7px;
+  box-shadow: 0 7px 16px rgba(120, 45, 35, .13);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: rotate(-3deg);
+}
+
+.showcase-preview-image .showcase-pdf-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #C83D35;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.showcase-preview-image .showcase-pdf-lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.showcase-preview-image .showcase-pdf-lines span {
+  height: 3px;
+  border-radius: 5px;
+  background: #E7E9ED;
+}
+
+.showcase-preview-image .showcase-pdf-lines span:last-child {
+  width: 65%;
+}
+
+.showcase-preview-image .showcase-pdf-label {
+  color: #A44A40;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: .7px;
+}
+
+.showcase-preview-image .showcase-pdf-caption {
+  color: #9B554D;
+  font-size: 9px;
+  font-weight: 700;
+}
+/* =================================
+   PERAPIAN NAVBAR CENTURI
+================================= */
+
+@media (min-width: 781px) {
+  .site-header {
+    padding-left: 4%;
+    padding-right: 4%;
+    gap: 16px;
+  }
+
+  .nav-links {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(9px, 0.8vw, 14px);
+  }
+
+  .nav-links a {
+    font-size: 11.5px;
+    padding: 9px 0;
+  }
+
+  .header-button {
+    padding: 13px 19px;
+    font-size: 12px;
+  }
+}

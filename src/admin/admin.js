@@ -47,7 +47,15 @@ import {
   uploadGalleryImage,
   deleteGalleryImage
 } from "../services/galleryService.js";
-
+import {
+  getAllShowcaseWorks,
+  getPublishedShowcaseWorks,
+  addShowcaseWork,
+  updateShowcaseWork,
+  deleteShowcaseWork,
+  uploadShowcaseFile,
+  deleteShowcaseFile
+} from "../services/showcaseService.js";
 import {
   getAllAchievements,
   getPublishedAchievements,
@@ -215,6 +223,7 @@ const menuItems = [
   { icon: "🎨", label: "Ekstrakurikuler" },
   { icon: "🏆", label: "Prestasi" },
   { icon: "🖼️", label: "Galeri" },
+  { icon: "🌟", label: "Digital Showcase" },
   { icon: "👩‍🏫", label: "Guru & Tendik" },
   { icon: "🔐", label: "Manajemen Guru" },
   { icon: "📋", label: "PPDB" },
@@ -391,6 +400,10 @@ const pageContent = {
     title: "Galeri Sekolah",
     description: "Kelola foto dan dokumentasi kegiatan sekolah."
   },
+  "Digital Showcase": {
+  title: "CENTURI Digital Showcase",
+  description: "Kelola karya, kreativitas, dan ekspresi warga SD Negeri Turi 1 Panekan."
+},
   "Guru & Tendik": {
     title: "Guru & Tenaga Kependidikan",
     description: "Kelola data guru dan tenaga kependidikan."
@@ -2499,6 +2512,530 @@ if (menuName === "Galeri") {
  renderGallery();
 return;
 }
+
+
+if (menuName === "Digital Showcase") {
+  const main = document.querySelector(".admin-main");
+
+  const categories = [
+    {
+      name: "Galeri Karya",
+      icon: "🎨",
+      description: "Gambar, lukisan, kerajinan, dan kolase."
+    },
+    {
+      name: "Ruang Sastra",
+      icon: "✍️",
+      description: "Puisi, pantun, cerpen, dan cerita."
+    },
+    {
+      name: "Cerita Kegiatan",
+      icon: "📸",
+      description: "Kisah kegiatan dan pengalaman sekolah."
+    },
+    {
+      name: "Kreasi dan Inovasi",
+      icon: "💡",
+      description: "Proyek, eksperimen, dan penemuan."
+    },
+    {
+      name: "Literasi Siswa",
+      icon: "📚",
+      description: "Resensi, jurnal, dan rangkuman bacaan."
+    },
+    {
+      name: "Karya Guru",
+      icon: "🌱",
+      description: "Artikel, praktik baik, dan refleksi."
+    }
+  ];
+
+  let showcaseWorks = [];
+  let activeCategory = "Semua";
+  let activeStatus = "Semua";
+
+  const escapeHTML = value => {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  };
+
+  main.innerHTML = `
+    <header class="admin-topbar">
+      <div>
+        <span class="breadcrumb">CENTURI CMS / Digital Showcase</span>
+        <h1>Digital Showcase</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="status-dot"></span>
+        Mode pengembangan
+      </div>
+    </header>
+
+    <section class="welcome-panel">
+      <div>
+        <span class="welcome-tag">SETIAP KARYA PUNYA CERITA ✨</span>
+        <h2>Ruang Kreasi CENTURI</h2>
+        <p>Kelola karya, kreativitas, dan ekspresi siswa serta guru SD Negeri Turi 1 Panekan.</p>
+      </div>
+      <div class="welcome-decoration">✦</div>
+    </section>
+
+    <section class="management-section">
+      <div class="section-heading">
+        <div>
+          <h2>Ruang Apresiasi Karya</h2>
+          <p>Pilih kategori untuk melihat karya yang telah dimasukkan.</p>
+        </div>
+      </div>
+
+      <div class="showcase-category-grid">
+        <button type="button" class="showcase-category-card"
+          data-category="Semua">
+          🌟
+          <strong>Semua Karya</strong>
+          <span>Lihat seluruh karya siswa dan guru.</span>
+        </button>
+
+        ${categories.map(category => `
+          <button type="button"
+            class="showcase-category-card"
+            data-category="${escapeHTML(category.name)}">
+            ${category.icon}
+            <strong>${escapeHTML(category.name)}</strong>
+            <span>${escapeHTML(category.description)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="management-section">
+      <div class="section-heading">
+        <div>
+          <h2>Pengelolaan Karya</h2>
+          <p>Pantau karya berdasarkan status publikasinya.</p>
+        </div>
+        <button type="button" class="save-profile"
+          id="showcase-add-button">
+          ➕ Tambah Karya
+        </button>
+      </div>
+
+      <div class="showcase-category-grid">
+        <button type="button" class="showcase-category-card"
+          data-status="Semua">
+          📚
+          <strong>Semua Karya</strong>
+          <span>Draft dan karya terbit.</span>
+        </button>
+
+        <button type="button" class="showcase-category-card"
+          data-status="Draft">
+          📝
+          <strong>Karya Draft</strong>
+          <span>Karya yang belum diterbitkan.</span>
+        </button>
+
+        <button type="button" class="showcase-category-card"
+          data-status="Terbit">
+          🌟
+          <strong>Karya Terbit</strong>
+          <span>Karya yang sudah dipublikasikan.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="management-section" id="showcase-list-section">
+      <div class="section-heading">
+        <div>
+          <h2 id="showcase-list-title">Daftar Semua Karya</h2>
+          <p id="showcase-list-count">Memuat karya...</p>
+        </div>
+      </div>
+
+      <div id="showcase-list-container">
+        <p>Memuat data karya dari Supabase...</p>
+      </div>
+    </section>
+
+    <section id="showcase-form-container"></section>
+  `;
+
+  const listContainer =
+    document.querySelector("#showcase-list-container");
+
+  const formContainer =
+    document.querySelector("#showcase-form-container");
+
+  function renderShowcaseWorks() {
+    let filtered = [...showcaseWorks];
+
+    if (activeCategory !== "Semua") {
+      filtered = filtered.filter(
+        item => item.category === activeCategory
+      );
+    }
+
+    if (activeStatus !== "Semua") {
+      filtered = filtered.filter(
+        item => item.status === activeStatus
+      );
+    }
+
+    document.querySelector("#showcase-list-title").textContent =
+      activeCategory === "Semua"
+        ? "Daftar Semua Karya"
+        : "Kategori: " + activeCategory;
+
+    document.querySelector("#showcase-list-count").textContent =
+      filtered.length + " karya ditemukan";
+
+    if (filtered.length === 0) {
+      listContainer.innerHTML = `
+        <div class="showcase-category-card">
+          <strong>Belum Ada Karya</strong>
+          <span>Belum ada karya pada pilihan kategori dan status ini.</span>
+        </div>
+      `;
+      return;
+    }
+
+    listContainer.innerHTML = `
+      <div class="showcase-category-grid">
+        ${filtered.map(item => `
+          <article class="showcase-category-card">
+            ${item.file_url && item.file_type?.startsWith("image/")
+              ? `<img src="${escapeHTML(item.file_url)}"
+                  alt="${escapeHTML(item.title)}"
+                  style="width:100%;height:160px;object-fit:cover;border-radius:10px;">`
+              : item.file_type === "application/pdf"
+                ? `<div style="font-size:36px;">📄</div>`
+                : `<div style="font-size:36px;">🌟</div>`
+            }
+
+            <strong>${escapeHTML(item.title)}</strong>
+
+            <span>${escapeHTML(item.category)}</span>
+            <span>Pencipta: ${escapeHTML(item.creator)}</span>
+            <span>${item.class_name
+              ? "Kelas: " + escapeHTML(item.class_name)
+              : "Karya guru / umum"
+            }</span>
+
+            <span>${escapeHTML(item.description)}</span>
+
+            <span>
+              Status:
+              <strong>${escapeHTML(item.status)}</strong>
+            </span>
+
+            ${item.file_url ? `
+             <a class="showcase-file-link"
+  href="${escapeHTML(item.file_url)}"
+  target="_blank" rel="noopener noreferrer">
+  📎 Lihat File Karya
+</a>
+            ` : ""}
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <button type="button"
+                class="save-profile"
+                data-edit="${escapeHTML(item.id)}">
+                ✏️ Edit
+              </button>
+
+              <button type="button"
+                class="save-profile"
+                data-delete="${escapeHTML(item.id)}">
+                🗑️ Hapus
+              </button>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  async function loadShowcaseWorks() {
+    listContainer.innerHTML = "<p>Memuat karya...</p>";
+
+    try {
+      showcaseWorks = await getAllShowcaseWorks();
+      renderShowcaseWorks();
+    } catch (error) {
+      console.error("Gagal mengambil karya:", error);
+
+      listContainer.innerHTML = `
+        <p>Gagal memuat karya. Periksa koneksi dan izin Supabase.</p>
+      `;
+    }
+  }
+
+  function openShowcaseForm(item = null) {
+    const editing = Boolean(item);
+
+    formContainer.innerHTML = `
+      <form id="showcase-form" class="profile-form">
+        <div class="form-heading">
+          <h2>${editing ? "✏️ Edit Karya" : "✨ Tambah Karya Baru"}</h2>
+          <p>Masukkan informasi karya siswa atau guru.</p>
+        </div>
+
+        <input type="hidden" name="id"
+          value="${escapeHTML(item?.id || "")}">
+
+        <label>Judul Karya</label>
+        <input name="title" required
+          value="${escapeHTML(item?.title || "")}"
+          placeholder="Contoh: Indahnya Alam Desaku">
+
+        <label>Kategori Karya</label>
+        <select name="category" required>
+          ${categories.map(category => `
+            <option value="${escapeHTML(category.name)}"
+              ${item?.category === category.name ? "selected" : ""}>
+              ${escapeHTML(category.name)}
+            </option>
+          `).join("")}
+        </select>
+
+        <label>Nama Pencipta Karya</label>
+        <input name="creator" required
+          value="${escapeHTML(item?.creator || "")}"
+          placeholder="Nama siswa atau guru">
+
+        <label>Kelas (khusus karya siswa)</label>
+        <input name="class"
+          value="${escapeHTML(item?.class_name || "")}"
+          placeholder="Contoh: Kelas IV">
+
+        <label>Ceritakan Karya Ini</label>
+        <textarea name="description" rows="5" required
+          placeholder="Tuliskan cerita, inspirasi, atau penjelasan karya...">${escapeHTML(item?.description || "")}</textarea>
+
+        ${item?.file_url ? `
+          <p>File saat ini:
+            <a href="${escapeHTML(item.file_url)}"
+              target="_blank" rel="noopener noreferrer">
+              ${escapeHTML(item.file_name || "Lihat file")}
+            </a>
+          </p>
+        ` : ""}
+
+        <label>Foto atau Dokumen Karya ${editing ? "(opsional, pilih jika ingin mengganti)" : ""}</label>
+        <input type="file" name="workFile"
+          accept="image/jpeg,image/png,image/webp,application/pdf">
+
+        <p class="upload-hint">
+          Format JPG, PNG, WebP atau PDF. Ukuran maksimal 2 MB.
+        </p>
+
+        <label>Status Publikasi</label>
+        <select name="status">
+          <option value="Draft"
+            ${!item || item.status === "Draft" ? "selected" : ""}>
+            Simpan sebagai Draft
+          </option>
+          <option value="Terbit"
+            ${item?.status === "Terbit" ? "selected" : ""}>
+            Terbitkan Karya
+          </option>
+        </select>
+
+        <div class="form-actions">
+          <button type="submit" class="save-profile">
+            💾 ${editing ? "Simpan Perubahan" : "Simpan Karya"}
+          </button>
+
+          <button type="button" class="save-profile"
+            id="showcase-cancel-button">
+            Batal
+          </button>
+
+          <span id="showcase-message"></span>
+        </div>
+      </form>
+    `;
+
+    formContainer.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    document.querySelector("#showcase-cancel-button")
+      .addEventListener("click", () => {
+        formContainer.innerHTML = "";
+      });
+
+    document.querySelector("#showcase-form")
+      .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const form = event.target;
+        const message = document.querySelector("#showcase-message");
+        const submitButton = form.querySelector('[type="submit"]');
+        const file = form.querySelector('[name="workFile"]').files[0];
+
+        if (file) {
+          const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "application/pdf"
+          ];
+
+          if (!allowedTypes.includes(file.type)) {
+            message.textContent =
+              "Format file harus JPG, PNG, WebP, atau PDF.";
+            return;
+          }
+
+          if (file.size > 2 * 1024 * 1024) {
+            message.textContent = "Ukuran file maksimal 2 MB.";
+            return;
+          }
+        }
+
+        const formData = new FormData(form);
+        const id = formData.get("id");
+
+        const data = {
+          title: formData.get("title").trim(),
+          category: formData.get("category"),
+          creator: formData.get("creator").trim(),
+          class_name: formData.get("class").trim() || null,
+          description: formData.get("description").trim(),
+          status: formData.get("status")
+        };
+
+        let newFilePath = null;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Menyimpan...";
+        message.textContent = "";
+
+        try {
+          let uploaded = null;
+
+          if (file) {
+            uploaded = await uploadShowcaseFile(file);
+            newFilePath = uploaded.filePath;
+
+            data.file_path = uploaded.filePath;
+            data.file_url = uploaded.publicUrl;
+            data.file_name = file.name;
+            data.file_type = file.type;
+            data.file_size = file.size;
+          }
+
+          if (id) {
+            await updateShowcaseWork(id, data);
+
+            if (uploaded && item?.file_path) {
+              await deleteShowcaseFile(item.file_path);
+            }
+          } else {
+            await addShowcaseWork(data);
+          }
+
+          message.textContent = "Karya berhasil disimpan!";
+
+          formContainer.innerHTML = "";
+          await loadShowcaseWorks();
+
+        } catch (error) {
+          console.error("Gagal menyimpan karya:", error);
+
+          if (newFilePath) {
+            try {
+              await deleteShowcaseFile(newFilePath);
+            } catch (cleanupError) {
+              console.error("Gagal membersihkan file:", cleanupError);
+            }
+          }
+
+          message.textContent =
+            "Karya gagal disimpan. Periksa koneksi dan izin Supabase.";
+
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+  }
+
+  main.addEventListener("click", async event => {
+    const categoryButton = event.target.closest("[data-category]");
+    const statusButton = event.target.closest("[data-status]");
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+
+    if (categoryButton) {
+      activeCategory = categoryButton.dataset.category;
+      renderShowcaseWorks();
+
+      document.querySelector("#showcase-list-section")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (statusButton) {
+      activeStatus = statusButton.dataset.status;
+      renderShowcaseWorks();
+
+      document.querySelector("#showcase-list-section")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (editButton) {
+      const item = showcaseWorks.find(
+        work => work.id === editButton.dataset.edit
+      );
+
+      if (item) openShowcaseForm(item);
+      return;
+    }
+
+    if (deleteButton) {
+      const item = showcaseWorks.find(
+        work => work.id === deleteButton.dataset.delete
+      );
+
+      if (!item) return;
+
+      if (!confirm(`Hapus karya "${item.title}"?`)) return;
+
+      try {
+        await deleteShowcaseWork(item.id);
+
+        if (item.file_path) {
+          await deleteShowcaseFile(item.file_path);
+        }
+
+        await loadShowcaseWorks();
+        alert("Karya berhasil dihapus.");
+
+      } catch (error) {
+        console.error("Gagal menghapus karya:", error);
+        alert("Karya gagal dihapus. Periksa izin Supabase.");
+      }
+    }
+  });
+
+  document.querySelector("#showcase-add-button")
+    .addEventListener("click", () => {
+      openShowcaseForm();
+    });
+
+  loadShowcaseWorks();
+
+  return;
+}
+
 
 
 if (menuName === "Guru & Tendik") {
@@ -5064,7 +5601,8 @@ getWebsiteSettings().then(settings => {
 
     const imageUrl = await uploadHeroImage(file);
     await saveHeroImage(imageUrl);
-
+// Perbarui cache gambar beranda
+localStorage.setItem("centuri_hero_image", imageUrl);
     preview.src = imageUrl;
     preview.style.display = "block";
     emptyText.style.display = "none";

@@ -1660,3 +1660,79 @@ button {
 .registration-item:last-child {
   border-bottom: none;
 }
+
+/* CENTURI DIGITAL SHOWCASE */
+
+.showcase-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.showcase-category-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 16px;
+  color: #536078;
+  font-size: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.showcase-category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(30, 50, 90, 0.08);
+}
+
+.showcase-category-card strong {
+  color: #263653;
+  font-size: 16px;
+}
+
+.showcase-category-card span {
+  color: #748096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .showcase-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tautan file Digital Showcase */
+.showcase-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid #dbe5f0;
+  border-radius: 8px;
+  background: #f1f6fb;
+  color: #1d4775;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.showcase-file-link:hover {
+  background: #e3edf8;
+  border-color: #b7cce2;
+  color: #15375d;
+  text-decoration: none;
+}
