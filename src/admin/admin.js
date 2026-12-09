@@ -8,6 +8,7 @@ import {
 } from "../services/schoolService.js";
 import {
   getAllArticles,
+  getPublishedArticles,
   addArticle,
   updateArticle,
   deleteArticle,
@@ -15,6 +16,7 @@ import {
 } from "../services/articleService.js";
 import {
   getAllPrograms,
+  getPublishedPrograms,
   addProgram,
   updateProgram,
   deleteProgram,
@@ -39,6 +41,7 @@ import {
 } from "../services/teacherService.js";
 import {
   getAllGalleryItems,
+  getPublishedGalleryItems,
   addGalleryItem,
   deleteGalleryItem,
   uploadGalleryImage,
@@ -283,25 +286,25 @@ document.querySelector("#admin-app").innerHTML = `
         <article class="stat-card">
           <div class="stat-icon blue">📰</div>
           <span>Berita & Artikel</span>
-          <strong>0</strong>
+          <strong id="dashboard-article-count">...</strong>
           <small>Konten terkelola</small>
         </article>
         <article class="stat-card">
           <div class="stat-icon yellow">🖼️</div>
           <span>Foto Galeri</span>
-          <strong>0</strong>
+          <strong id="dashboard-gallery-count">...</strong>
           <small>Dokumentasi sekolah</small>
         </article>
         <article class="stat-card">
           <div class="stat-icon green">🏆</div>
           <span>Prestasi</span>
-          <strong>0</strong>
+          <strong id="dashboard-achievement-count">...</strong>
           <small>Data prestasi</small>
         </article>
         <article class="stat-card">
           <div class="stat-icon coral">📚</div>
           <span>Program Sekolah</span>
-          <strong>6</strong>
+          <strong id="dashboard-program-count">...</strong>
           <small>Contoh data awal</small>
         </article>
       </section>
@@ -333,7 +336,35 @@ document.querySelector("#admin-app").innerHTML = `
     </main>
   </div>
 `;
+// Memperbarui jumlah konten yang sudah diterbitkan di Dashboard
+async function updateDashboardStats() {
+  try {
+    const [articles, gallery, programs, achievements] = await Promise.all([
+  getPublishedArticles(),
+  getPublishedGalleryItems(),
+  getPublishedPrograms(),
+  getPublishedAchievements()
+]);
 
+    document.querySelector("#dashboard-article-count").textContent =
+      articles.length;
+
+    document.querySelector("#dashboard-gallery-count").textContent =
+      gallery.length;
+
+    document.querySelector("#dashboard-program-count").textContent =
+      programs.length;
+      
+    document.querySelector("#dashboard-achievement-count").textContent =
+  achievements.length;
+
+  } catch (error) {
+    console.error("Gagal memperbarui statistik Dashboard:", error);
+  }
+}
+
+// Jalankan penghitung setelah Dashboard dimuat
+updateDashboardStats();
 
 const pageContent = {
   "Profil Sekolah": {
@@ -3146,8 +3177,16 @@ if (ppdbData.illustration && illustrationPreview) {
   illustrationPreview.appendChild(img);
 }
 
-document.querySelector("#ppdb-total").textContent =
-  JSON.parse(localStorage.getItem("centuri_ppdb_registrations") || "[]").length;
+try {
+  const registrations = await getPPDBRegistrations();
+
+  document.querySelector("#ppdb-total").textContent =
+    registrations.length;
+} catch (error) {
+  console.error("Gagal menghitung calon pendaftar PPDB:", error);
+
+  document.querySelector("#ppdb-total").textContent = "-";
+}
 
 document.querySelector("#ppdb-status-info").textContent =
   ppdbData.status || "Draft";
