@@ -73,7 +73,8 @@ import {
 import {
   getPPDBRegistrations,
   updatePPDBRegistrationStatus,
-  deletePPDBRegistration
+  deletePPDBRegistration,
+  getPPDBDocumentUrl
 } from "../services/registrationService.js";
 import {
   getStudentInformation,
@@ -4101,6 +4102,36 @@ alert("Data pendaftar berhasil dihapus.");
         <p><strong>Tanggal Pendaftaran:</strong> ${escapeGalleryText(new Date(item.submitted_at).toLocaleString("id-ID"))}</p>
         <p><strong>Status:</strong> ${escapeGalleryText(item.status)}</p>
 
+<div class="registration-documents">
+  <h3>Dokumen Persyaratan</h3>
+
+  <div class="document-item">
+    <strong>Kartu Keluarga (KK)</strong>
+    ${
+      item.kk_file_path
+        ? `<button type="button" class="document-view-button"
+             data-path="${escapeGalleryText(item.kk_file_path)}"
+             data-name="Kartu Keluarga">
+             Lihat / Unduh KK
+           </button>`
+        : `<span>Belum tersedia (pendaftar lama)</span>`
+    }
+  </div>
+
+  <div class="document-item">
+    <strong>Akta Kelahiran</strong>
+    ${
+      item.birth_certificate_file_path
+        ? `<button type="button" class="document-view-button"
+             data-path="${escapeGalleryText(item.birth_certificate_file_path)}"
+             data-name="Akta Kelahiran">
+             Lihat / Unduh Akta
+           </button>`
+        : `<span>Belum tersedia (pendaftar lama)</span>`
+    }
+  </div>
+</div>
+
         <button type="button" class="registration-detail-close">
           Tutup
         </button>
@@ -4109,6 +4140,44 @@ alert("Data pendaftar berhasil dihapus.");
   `;
 
   document.body.insertAdjacentHTML("beforeend", detailHTML);
+
+const detailOverlay = document.querySelector(".registration-detail-overlay");
+
+detailOverlay.addEventListener("click", async (event) => {
+  const documentButton = event.target.closest(".document-view-button");
+
+  if (!documentButton) return;
+
+  const filePath = documentButton.dataset.path;
+  const documentName = documentButton.dataset.name;
+
+  documentButton.disabled = true;
+  documentButton.textContent = "Membuka dokumen...";
+
+  // Membuka tab baru secara langsung agar tidak diblokir browser
+  const documentWindow = window.open("about:blank", "_blank");
+
+  try {
+    const signedUrl = await getPPDBDocumentUrl(filePath);
+
+    if (!documentWindow) {
+      throw new Error("Browser memblokir pembukaan tab baru.");
+    }
+
+    documentWindow.opener = null;
+    documentWindow.location.href = signedUrl;
+    documentButton.textContent = `Lihat / Unduh ${documentName}`;
+  } catch (error) {
+    console.error("Gagal membuka dokumen:", error);
+
+    if (documentWindow) documentWindow.close();
+
+    alert("Dokumen gagal dibuka. Silakan coba kembali.");
+    documentButton.textContent = `Lihat / Unduh ${documentName}`;
+  } finally {
+    documentButton.disabled = false;
+  }
+});
 
   document.querySelector(".registration-detail-close").addEventListener("click", () => {
     document.querySelector(".registration-detail-overlay").remove();

@@ -2931,3 +2931,124 @@ img {
     font-size: 12px;
   }
 }
+
+/* =====================================
+   DOKUMEN PERSYARATAN PPDB
+===================================== */
+
+.registration-documents-form {
+  margin-top: 24px;
+}
+
+.registration-documents-form h3 {
+  margin-bottom: 8px;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.registration-documents-form .document-description {
+  margin-bottom: 18px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.document-upload-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.document-upload-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.document-upload-item label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.document-upload-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 145px;
+  padding: 20px 14px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.document-upload-box:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.document-upload-box .upload-icon {
+  font-size: 30px;
+  margin-bottom: 9px;
+}
+
+.document-upload-box strong {
+  color: #334155;
+  font-size: 13px;
+}
+
+.document-upload-box small {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.document-upload-box input[type="file"] {
+  width: 100%;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.document-upload-box input[type="file"]::file-selector-button {
+  padding: 7px 11px;
+  margin-right: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.document-upload-box input[type="file"]::file-selector-button:hover {
+  background: #c7d2fe;
+}
+
+.document-upload-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .document-upload-group {
+    grid-template-columns: 1fr;
+  }
+
+  .document-upload-box {
+    min-height: 130px;
+  }
+}

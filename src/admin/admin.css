@@ -1736,3 +1736,52 @@ button {
   color: #15375d;
   text-decoration: none;
 }
+
+.registration-documents {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.registration-documents h3 {
+  margin: 0 0 16px;
+  color: #1e293b;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.document-item:last-child {
+  border-bottom: none;
+}
+
+.document-item span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.document-view-button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.document-view-button:hover {
+  background: #1d4ed8;
+}
+
+.document-view-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

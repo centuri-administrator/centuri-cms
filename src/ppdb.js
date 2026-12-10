@@ -262,7 +262,9 @@ parentWhatsapp: formData.get("parentWhatsapp").trim(),
 guardianName: formData.get("guardianName").trim(),
 guardianRelationship: formData.get("guardianRelationship").trim(),
 originSchool: formData.get("originSchool").trim(),
-      parentConsent: formData.get("parentConsent") === "on"
+kkFile: formData.get("kkFile"),
+birthCertificateFile: formData.get("birthCertificateFile"),      
+parentConsent: formData.get("parentConsent") === "on"
     };
 
     submitButton.disabled = true;
